@@ -1,6 +1,6 @@
 # Estimating ReLU network means under a FLOP budget
 
-My entry to the ARC White-Box Estimation Challenge 2026 (Phase 2), run by the Alignment Research Center on AIcrowd. This repository holds the estimator file submitted as my primary pick, the tools used to measure and check it, and a link to the technical write-up.
+My entry to the ARC White-Box Estimation Challenge 2026 (Phase 2), run by the Alignment Research Center on AIcrowd. It finished 7th of 308 entrants in the final private re-run. This repository holds the estimator file submitted as my primary pick, the tools used to measure and check it, and a link to the technical write-up.
 
 ## The task
 
@@ -10,13 +10,13 @@ Every array operation the estimator performs is billed by flopscope, the organis
 
 ## Result
 
-| | submission | public score |
-|---|---|---|
-| Best public score, leaderboard rank 6 on 21 October 2026 (the last day of Phase 2) | #336939 | 1.609967e-09 |
-| Pick A, `solution/estimator.py` in this repository, all 100 networks completed | #337048 | 1.6138413e-09 |
-| Pick B, a variant that makes fewer calls to the metering server | #337054 | 1.6811251e-09 |
+Final rank 7 of 308 entrants. Prizes were decided by the final private re-run: every nominated submission was graded again on 500 fresh networks, and each entrant was ranked by their best nomination. Score prizes went to the top three (rank 3 scored 1.418655e-09). This entry did not win a prize.
 
-Prizes were decided by a private re-run on fresh networks. This entry did not win a prize.
+| | submission | final private re-run, 500 fresh networks | public leaderboard, 50 networks |
+|---|---|---|---|
+| Pick A, `solution/estimator.py` in this repository | #337048 | 1.66402e-09, rank 7 of 308, all 500 networks completed | 1.6138413e-09 |
+| Pick B, a variant that makes fewer calls to the metering server | #337054 | 1.72550e-09, all 500 networks completed | 1.6811251e-09 |
+| Best public score, not nominated | #336939 | not re-run | 1.609967e-09, public rank 6 |
 
 ## Approach
 
@@ -26,7 +26,7 @@ The starting point is the organisers' factorized K=3 cumulant chain. It carries 
 
 **Cost.** Every large matrix product runs a Strassen-Winograd recursion written in place for flopscope's billing rule (6.86% cheaper on a 1024 x 1024 x 1024 product than with concatenated operand stacks), plus the 48-product and rank-40 schemes from PLinOpt. Older third-cumulant content is kept as coefficients on a shared basis of rank 256. That store is most of the bill (89% at the final measurement), and the write-up's cost section takes it apart.
 
-**Running on a shared grader.** Wall time on the grader varies with its load. The estimator watches its own clock and its Python time outside the meter, and when a network runs late it drops its most wall-expensive refinements first. The grader's live reading of that Python time was unavailable inside a prediction, so the estimator measures it itself. Pick A completed all 100 graded networks, and a local stress grid of slowed-down grader conditions over both picks found no failed network.
+**Running on a shared grader.** Wall time on the grader varies with its load. The estimator watches its own clock and its Python time outside the meter, and when a network runs late it drops its most wall-expensive refinements first. The grader's live reading of that Python time was unavailable inside a prediction, so the estimator measures it itself. Both picks completed all 500 networks of the final private re-run with no fallback score, and a local stress grid of slowed-down grader conditions over both picks found no failed network.
 
 ## Repository layout
 
